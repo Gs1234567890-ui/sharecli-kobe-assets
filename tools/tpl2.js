@@ -75,9 +75,13 @@ function frameR(i,t){
   const x=P[i], fadeR=(a,b)=>Math.min(eR(t,a,a+0.35),t>b-0.35?1-eR(t,b-0.35,b):1);
   const note=x.glp?`<div class="note tx" style="bottom:100px;line-height:1.5">PR｜自由診療（保険適用外）<br>${GLPNOTE}</div>`:`<div class="note tx">PR｜自由診療（保険適用外）</div>`;
   let h=t<11.8?`<div class="brand tx">シェアクリ神戸</div>`:"";
-  if(t<2.6){/* 11/22改善: 1フレーム目からフックを表示（3秒スキップ対策） */const k=eR(t,0,0.4),hf=fs(x.hook,900,124);
-    h+=`<div class="sc" style="opacity:${t<2.25?1:1-eR(t,2.25,2.6)}"><h1 class="tx" style="top:${560-20*k}px;font-size:${hf}px;opacity:1">${x.hook}</h1>
-    <div class="tx" style="position:absolute;left:70px;right:70px;top:1180px;font-size:${Math.min(50,fs(x.sub,900,50))}px;font-weight:700;color:#4C6A73;opacity:${Math.max(0.6,eR(t,0,0.5))}">${x.sub}</div></div>`+note;}
+  if(t<2.6){/* 11/22改善: 1フレーム目からフックを表示 / 11/29改善: 1フレーム目からシバ先生とカテゴリを表示（画面下半分が空白でスキップされやすいため） */const k=eR(t,0,0.4),hf=fs(x.hook,900,124),hn=x.hook.split("\n").length,subT=480+hf*1.28*hn+40;
+    h+=`<div class="sc" style="opacity:${t<2.25?1:1-eR(t,2.25,2.6)}">
+    <div class="tx" style="position:absolute;left:70px;top:380px;padding:10px 28px;border-radius:40px;background:#1F7F96;color:#fff;font-size:36px;font-weight:900">${x.c}</div>
+    <h1 class="tx" style="top:${480-20*k}px;font-size:${hf}px;opacity:1">${x.hook}</h1>
+    <div class="tx" style="position:absolute;left:70px;right:70px;top:${subT}px;font-size:${Math.min(50,fs(x.sub,900,50))}px;font-weight:700;color:#4C6A73;opacity:${Math.max(0.6,eR(t,0,0.5))}">${x.sub}</div>
+    <div style="position:absolute;width:620px;height:620px;border-radius:50%;background:#C6E6EE;left:230px;top:1090px"></div>
+    <img class="gx" src="${SHIBA_IMG.point}" style="position:absolute;left:290px;top:${1100+(1-k)*40}px;width:500px"></div>`+note;}
   else if(t<8.8){const m=x.p.length,gap=m>3?28:44;
     h+=`<div class="sc" style="opacity:${fadeR(2.6,8.8)}"><h1 class="tx" style="top:380px;font-size:${fs(x.hd,900,88)}px">${x.hd}</h1>
     <div style="position:absolute;left:80px;right:140px;top:600px;display:flex;flex-direction:column;gap:${gap}px">`+
