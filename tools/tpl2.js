@@ -10,7 +10,7 @@ const SLB = {
  "11/30":["紫外線は冬にも降り注いでいます。\n冬も対策を続けましょう。","乾燥しにくい、\n保湿成分入りのタイプがおすすめです。","シミの種類でケアは変わります。\n迷ったら医師に相談を。"],
  "12/02":["頬に左右対称に出やすい、\nシミの一種です。","・洗顔やクレンジング\n・マッサージ\n・タオルで拭くとき","・泡で包むように洗う\n・タオルは押さえるように\n・自己判断でケアを続けない"],
  "12/04":["熱いお湯で洗うと\nさっぱりして肌にいい？","保湿は\n入浴後すぐがおすすめ？","冬は日焼け止めは\nいらない？"],
- "12/07":["すぐに効果が出る\n→ 変化を感じるまでには\n時間がかかります","若いと相談できない\n→ 20代の方も相談できます","病院に行くしかない\n→ ビデオ通話で\nスマホから相談できます"],
+ "12/07":["答えは ×\n変化を感じるまでには\n時間がかかります","答えは 〇\n20代の方も相談できます","答えは ×\nビデオ通話で\nスマホから相談できます"],
  "12/09":["食事の最初に野菜を食べるのは、\n食べすぎを防ぐ工夫のひとつです。","ひと口ごとに箸を置くなど、\nゆっくり食べる工夫を。","食べすぎた翌日は、\n野菜中心の食事で整えましょう。"],
  "12/11":["旅行や帰省の荷物に、\n忘れず入れておきましょう。","歯みがきの後など、毎日の習慣と\n一緒にすると忘れにくくなります。","年末年始は配送に時間がかかることも。\n次の受け取りは早めに確認を。"]
 };
@@ -75,13 +75,19 @@ function frameR(i,t){
   const x=P[i], fadeR=(a,b)=>Math.min(eR(t,a,a+0.35),t>b-0.35?1-eR(t,b-0.35,b):1);
   const note=x.glp?`<div class="note tx" style="bottom:100px;line-height:1.5">PR｜自由診療（保険適用外）<br>${GLPNOTE}</div>`:`<div class="note tx">PR｜自由診療（保険適用外）</div>`;
   let h=t<11.8?`<div class="brand tx">シェアクリ神戸</div>`:"";
-  if(t<2.6){/* 11/22改善: 1フレーム目からフックを表示 / 11/29改善: 1フレーム目からシバ先生とカテゴリを表示（画面下半分が空白でスキップされやすいため） */const k=eR(t,0,0.4),hf=fs(x.hook,900,124),hn=x.hook.split("\n").length,subT=480+hf*1.28*hn+40;
-    h+=`<div class="sc" style="opacity:${t<2.25?1:1-eR(t,2.25,2.6)}">
-    <div class="tx" style="position:absolute;left:70px;top:380px;padding:10px 28px;border-radius:40px;background:#1F7F96;color:#fff;font-size:36px;font-weight:900">${x.c}</div>
-    <h1 class="tx" style="top:${480-20*k}px;font-size:${hf}px;opacity:1">${x.hook}</h1>
-    <div class="tx" style="position:absolute;left:70px;right:70px;top:${subT}px;font-size:${Math.min(50,fs(x.sub,900,50))}px;font-weight:700;color:#4C6A73;opacity:${Math.max(0.6,eR(t,0,0.5))}">${x.sub}</div>
-    <div style="position:absolute;width:620px;height:620px;border-radius:50%;background:#C6E6EE;left:230px;top:1090px"></div>
-    <img class="gx" src="${SHIBA_IMG.point}" style="position:absolute;left:290px;top:${1100+(1-k)*40}px;width:500px"></div>`+note;}
+  if(t<2.6){/* 11/22改善: 1フレーム目からフックを表示 / 11/29改善: 1フレーム目からシバ先生とカテゴリを表示
+    12/06改善: スキップ率ほぼ100%・平均視聴約1秒のため、冒頭を「カテゴリ色の濃い背景＋白い大きな文字＋黄色の下線」に変更し、シバ先生が1フレーム目から小さく動くようにした（淡い画面はフィードで目に留まりにくい） */
+    const k=eR(t,0,0.4),hf=fs(x.hook,920,132),hn=x.hook.split("\n").length,hT=520,subT=hT+hf*1.3*hn+56,bob=Math.sin(t*6)*14;
+    const C2={"女性の肌":"#B24A6E","男性の薄毛":"#1E4A68","ダイエット":"#23795B","セルフチェック":"#7A5C18"}[x.c]||"#16697D";
+    h=`<div class="sc" style="background:linear-gradient(170deg,${C2},#0F2A33 120%);opacity:${t<2.25?1:1-eR(t,2.25,2.6)}">
+    <div class="tx" style="position:absolute;left:70px;top:150px;font-size:36px;font-weight:900;color:#fff;letter-spacing:.06em">シェアクリ神戸</div>
+    <div class="tx" style="position:absolute;left:70px;top:400px;padding:10px 30px;border-radius:40px;background:#FFE15A;color:#12313A;font-size:40px;font-weight:900">${x.c}</div>
+    <h1 class="tx" style="top:${hT}px;font-size:${hf}px;color:#fff;line-height:1.3;text-shadow:0 6px 18px rgba(0,0,0,.25)">${x.hook}</h1>
+    <div style="position:absolute;left:70px;top:${subT-30}px;width:${Math.round(280*Math.min(1,k*1.4))}px;height:12px;border-radius:6px;background:#FFE15A"></div>
+    <div class="tx" style="position:absolute;left:70px;right:70px;top:${subT}px;font-size:${Math.min(52,fs(x.sub,900,52))}px;font-weight:700;color:#FFF3B0">${x.sub}</div>
+    <div style="position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(255,255,255,.92);left:240px;top:1110px"></div>
+    <img class="gx" src="${SHIBA_IMG.point}" style="position:absolute;left:290px;top:${1120+(1-k)*40+bob}px;width:500px">
+    ${x.glp?`<div class="note tx" style="color:#E6F2F5;bottom:100px;line-height:1.5">PR｜自由診療（保険適用外）<br>${GLPNOTE}</div>`:`<div class="note tx" style="color:#E6F2F5">PR｜自由診療（保険適用外）</div>`}</div>`;}
   else if(t<8.8){const m=x.p.length,gap=m>3?28:44;
     h+=`<div class="sc" style="opacity:${fadeR(2.6,8.8)}"><h1 class="tx" style="top:380px;font-size:${fs(x.hd,900,88)}px">${x.hd}</h1>
     <div style="position:absolute;left:80px;right:140px;top:600px;display:flex;flex-direction:column;gap:${gap}px">`+
